@@ -1,10 +1,17 @@
 // Mouse, keyboard and toolbar. Turns what the player does into changes to the factory.
 
+// What players are told about a building.
+function describe(type) {
+  const { name, cost, time, about } = BUILDINGS[type];
+  return `${name} (${cost ? "$" + cost : "free"}): ${about.replace("{time}", time)}`;
+}
+
 // Returns a function that keeps the money, prices and hint text up to date.
 function setupInput(canvas, toolbar, state, ui, getView) {
   const types = Object.keys(BUILDINGS);
   const buttons = new Map();
   let drag = null; // { erase, x, y } while a mouse button is held
+  let pointed = null; // the building type of the toolbar button under the mouse
 
   function selectTool(type) {
     ui.tool = type;
@@ -19,6 +26,8 @@ function setupInput(canvas, toolbar, state, ui, getView) {
     const { name, cost } = BUILDINGS[type];
     button.textContent = `${i + 1}  ${name}  ${cost ? "$" + cost : "free"}`;
     button.addEventListener("click", () => selectTool(type));
+    button.addEventListener("pointerenter", () => (pointed = type));
+    button.addEventListener("pointerleave", () => (pointed = null));
     toolbar.append(button);
     buttons.set(type, button);
   });
@@ -76,6 +85,8 @@ function setupInput(canvas, toolbar, state, ui, getView) {
 
   window.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
+    // The help panel covers the factory, so keys shouldn't change it from behind.
+    if (document.querySelector("dialog[open]")) return;
     const type = types[Number(event.key) - 1];
     if (type) {
       selectTool(type);
@@ -96,8 +107,20 @@ function setupInput(canvas, toolbar, state, ui, getView) {
     for (const [type, button] of buttons) {
       button.classList.toggle("unaffordable", BUILDINGS[type].cost > state.money);
     }
-    const at = ui.hover;
-    const empty = at && !buildingAt(state, at.x, at.y);
-    hint.textContent = (empty && placementProblem(state, ui.tool, at.x, at.y)) || usual;
+    const text = hintText() || usual;
+    if (hint.textContent !== text) hint.textContent = text;
   };
+
+  // About whatever is under the mouse, or why the chosen building can't go there.
+  function hintText() {
+    if (pointed) return describe(pointed);
+    const at = ui.hover;
+    if (!at) return null;
+    const building = buildingAt(state, at.x, at.y);
+    if (building) return describe(building.type);
+    const problem = placementProblem(state, ui.tool, at.x, at.y);
+    if (problem) return problem;
+    const ore = oreAt(state, at.x, at.y);
+    return ore && `${ITEMS[ore].name}: put a miner here to dig it.`;
+  }
 }

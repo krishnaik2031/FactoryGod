@@ -44,6 +44,18 @@ function drawGround(ctx, state, tile) {
       ctx.fillRect(x * tile, y * tile, tile - 1, tile - 1);
     }
   }
+  drawOreLabels(ctx, tile);
+}
+
+// Names each patch on the row above it, where miners won't cover the words.
+function drawOreLabels(ctx, tile) {
+  ctx.font = `bold ${tile * 0.45}px system-ui, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for (const { ore, x, y, w } of MAP.patches) {
+    ctx.fillStyle = ITEMS[ore].color;
+    ctx.fillText(ITEMS[ore].name.toUpperCase(), (x + w / 2) * tile, (y - 0.5) * tile);
+  }
 }
 
 function drawBuilding(ctx, building, x, y, tile) {

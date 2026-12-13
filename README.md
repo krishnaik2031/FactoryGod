@@ -8,7 +8,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 ## Playing
 
-You start with $300. Put a miner on a patch of ore, run a belt to a furnace, and run another from the furnace to a market.
+You start with $300. The dark blue patch is iron ore and the brown-orange patch is copper ore. Put a miner on a patch of ore, run a belt to a furnace, and run another from the furnace to a market.
 
 | Key | Building  | Cost | What it does |
 |-----|-----------|------|--------------|
@@ -22,6 +22,7 @@ Ore sells for $1, a plate for $3 and a circuit for $12.
 
 - **Build:** click, or drag to lay belts.
 - **Delete:** right-click or right-drag. You get the full cost back, but any items inside are lost.
+- **Help:** press H or click **?** to see what every building does. The panel also opens when the page loads.
 - **Rotate:** press R. Over a building it turns that building; otherwise it turns the next one you place.
 
 The white arrow on a machine shows where its items come out. Items can go in from any other side.
@@ -38,6 +39,7 @@ The game does not save yet, so reloading the page starts over.
 | `sim.js`    | The factory's rules, with no page code |
 | `render.js` | Drawing |
 | `input.js`  | Mouse, keyboard and toolbar |
+| `help.js`   | The "How to play" panel |
 | `main.js`   | Startup and the game loop |
 
 ## License

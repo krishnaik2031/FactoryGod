@@ -35,5 +35,6 @@ function frame(now) {
 
 window.addEventListener("resize", resize);
 const refresh = setupInput(canvas, document.getElementById("toolbar"), state, ui, () => view);
+setupHelp(document.getElementById("help"), document.getElementById("help-button"), ui);
 resize();
 requestAnimationFrame(frame);

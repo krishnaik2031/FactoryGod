@@ -10,14 +10,29 @@
   <header>
     <strong>FactoryGod</strong>
     <span id="money"></span>
-    <span id="hint">Click or drag to build · right-click to delete · R to rotate</span>
+    <button type="button" id="help-button" aria-label="How to play" title="How to play (H)">?</button>
   </header>
   <canvas id="game"></canvas>
+  <p id="hint">Click or drag to build · right-click to delete · R to rotate · H for help</p>
   <nav id="toolbar"></nav>
+  <dialog id="help" aria-labelledby="help-title">
+    <h1 id="help-title">How to play</h1>
+    <p>Put a <b>miner</b> on ore, run a <b>belt</b> to a <b>furnace</b>, then run another belt to a <b>market</b> to earn money.
+      The dark blue patch is iron ore and the brown-orange patch is copper ore.</p>
+    <h2>Buildings</h2>
+    <ul id="help-buildings"></ul>
+    <h2>Items</h2>
+    <ul id="help-items"></ul>
+    <h2>Controls</h2>
+    <p>Click or drag to build. Right-click to delete and get the full cost back, though items inside are lost.
+      Number keys pick a building, R rotates, H opens this panel and Escape closes it.</p>
+    <form method="dialog"><button>Start building</button></form>
+  </dialog>
   <script src="config.js"></script>
   <script src="sim.js"></script>
   <script src="render.js"></script>
   <script src="input.js"></script>
+  <script src="help.js"></script>
   <script src="main.js"></script>
 </body>
 </html>

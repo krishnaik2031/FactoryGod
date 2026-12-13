@@ -34,8 +34,78 @@ nav {
   font-variant-numeric: tabular-nums;
 }
 
+/* A fixed height, so longer text never resizes the map. */
 #hint {
-  color: #999;
+  height: 2.8em;
+  margin: 0;
+  padding: 6px 14px 0;
+  overflow: hidden;
+  line-height: 1.4;
+  text-align: center;
+  color: #bbb;
+}
+
+#help-button {
+  margin-left: auto;
+}
+
+dialog {
+  box-sizing: border-box;
+  width: min(560px, 92vw);
+  padding: 20px 24px;
+  border: 1px solid #555;
+  border-radius: 10px;
+  background: #262626;
+  color: inherit;
+  line-height: 1.4;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+dialog h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+dialog h2 {
+  margin: 18px 0 8px;
+  font-size: 15px;
+}
+
+dialog ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+dialog li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+dialog li canvas {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+#help-items {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+/* Stays at the bottom of the panel, so a short window never hides the way out. */
+dialog form {
+  position: sticky;
+  bottom: -20px;
+  margin: 8px -24px -20px;
+  padding: 12px 24px 20px;
+  background: #262626;
+  text-align: right;
 }
 
 canvas {
